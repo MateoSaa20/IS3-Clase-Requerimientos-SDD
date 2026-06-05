@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  java-app:
+    build: .
+    container_name: java-dev
+
+  postgres:
+    image: postgres:16
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: eventosdb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
